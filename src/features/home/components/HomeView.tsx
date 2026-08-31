@@ -25,11 +25,8 @@ export function HomeView({ t }: { t: Theme }) {
     >
       <div
         id="about"
+        className="grid grid-cols-1 md:grid-cols-[256px_1fr] gap-8 md:gap-8 items-center"
         style={{
-          display: "grid",
-          gridTemplateColumns: "256px 1fr",
-          gap: 32,
-          alignItems: "center",
           animation: "fadeSlideUp 0.6s ease both",
         }}
       >
@@ -39,9 +36,8 @@ export function HomeView({ t }: { t: Theme }) {
             alt="Joseph Cris Arpon"
             onMouseEnter={() => setPortraitHovered(true)}
             onMouseLeave={() => setPortraitHovered(false)}
+            className="w-50 h-50 md:w-64 md:h-64"
             style={{
-              width: 256,
-              height: 256,
               objectFit: "cover",
               borderRadius: 12,
               border: `1px solid ${t.borderStrong}`,
@@ -59,14 +55,9 @@ export function HomeView({ t }: { t: Theme }) {
           style={{ animation: "fadeSlideUp 0.6s 0.1s ease both", opacity: 0 }}
         >
           <h1
+            className="text-3xl md:text-[42px] font-extrabold flex items-center tracking-tight mb-4 md:mb-6"
             style={{
-              fontSize: 42,
-              fontWeight: 800,
-              letterSpacing: "-0.02em",
-              margin: "0 0 24px",
               color: t.text,
-              display: "flex",
-              alignItems: "center",
               minHeight: 50, // prevent layout shift while typing
             }}
           >
@@ -209,11 +200,7 @@ export function HomeView({ t }: { t: Theme }) {
       {/* Stat cards */}
       <div
         ref={statsRef}
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(3,1fr)",
-          gap: 12,
-        }}
+        className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 md:mt-0"
       >
         {STATS.map((s, i) => (
           <StatCard key={s.label} s={s} index={i} inView={statsInView} t={t} />

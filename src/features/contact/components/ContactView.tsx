@@ -53,17 +53,10 @@ export function ContactView({ t }: { t: Theme }) {
       >
         <a
           href="mailto:josephcris.arpon33@gmail.com"
+          className="inline-flex items-center gap-2 md:gap-3 px-4 md:px-8 py-3 md:py-4 rounded-lg text-[13px] sm:text-base font-semibold no-underline"
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "12px",
             background: t.text,
             color: t.bg,
-            padding: "16px 32px",
-            borderRadius: 8,
-            textDecoration: "none",
-            fontWeight: 600,
-            fontSize: "16px",
             transition: "transform 0.2s, opacity 0.2s",
           }}
           onMouseEnter={(e) => {

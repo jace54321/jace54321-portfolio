@@ -28,7 +28,7 @@ export function AboutView({
     >
       {/* Timeline */}
       <Section heading="Timeline" sectionId="timeline" t={t}>
-        <div ref={tlRef} style={{ position: "relative", paddingLeft: 24 }}>
+        <div ref={tlRef} className="relative pl-6 md:pl-8">
           {/* Animated vertical line */}
           <div
             style={{
@@ -134,12 +134,13 @@ export function AboutView({
 
       {/* Projects */}
       <Section heading="Projects" sectionId="projects" t={t}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div className="flex flex-col gap-4">
           {PROJECTS.map((p, i) => {
             const isHov = hoveredProject === p.name
             return (
               <div
                 key={p.name}
+                onClick={(e) => { window.open(p.url, "_blank") }}
                 onMouseEnter={() => setHoveredProject(p.name)}
                 onMouseLeave={() => setHoveredProject(null)}
                 style={{
@@ -240,13 +241,7 @@ export function AboutView({
 
       {/* Certifications */}
       <Section heading="Certifications" sectionId="certs" t={t}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 16,
-          }}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           {CERTS.map((c, i) => {
             const isHov = hoveredCard === c.title
             return (

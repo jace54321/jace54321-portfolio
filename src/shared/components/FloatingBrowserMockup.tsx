@@ -12,6 +12,7 @@ export function FloatingBrowserMockup({
   if (!accent) accent = "#5B6CF9"
   return (
     <div
+      className="hidden md:block"
       style={{
         position: "fixed",
         left: mousePos.x,

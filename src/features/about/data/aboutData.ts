@@ -9,8 +9,8 @@ export const TIMELINE = [
   {
     org: "Trimly",
     year: "2025 – 2025",
-    role: "Project Manager & Developer",
-    note: "Built a Django-based haircut reservation system while leading sprint planning for a cross-functional, collaborative team",
+    role: "Full Stack Developer",
+    note: "Built a full-stack haircut reservation system, integrating a Django backend with a responsive frontend",
     dot: "#F59E0B",
   },
   {
@@ -25,6 +25,7 @@ export const TIMELINE = [
 export const PROJECTS = [
   {
     name: "Bitwise Extended",
+    url: "https://github.com/Josh20003/BitwiseV2",
     desc: "AI-enhanced CS education platform with adaptive assessments, instant feedback and a progress-tracking dashboard",
     tags: [
       { label: "TypeScript", color: "#3B82F6" }, // Blue
@@ -37,6 +38,7 @@ export const PROJECTS = [
   },
   {
     name: "Trimly",
+    url: "https://github.com/jace54321/CSIT327-G7-Trimly",
     desc: "A full-stack haircut reservation platform enabling users to book appointments, manage schedules, and handle customer data",
     tags: [
       { label: "Python", color: "#3B82F6" },

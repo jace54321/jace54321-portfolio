@@ -37,17 +37,7 @@ export function Header({
         WebkitBackdropFilter: "blur(14px)",
       }}
     >
-      <div
-        style={{
-          maxWidth: 896,
-          margin: "0 auto",
-          padding: "12px 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-        }}
-      >
+      <div className="max-w-4xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
         {/* Left: Name / Home Link */}
         <div style={{ flex: 1, display: "flex", justifyContent: "flex-start" }}>
           <button
@@ -76,30 +66,18 @@ export function Header({
         </div>
 
         {/* Center: Nav Links */}
-        <nav
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 4,
-          }}
-        >
+        <nav className="flex items-center justify-center gap-1 sm:gap-2">
           {navLinks.map(({ label, id }) => {
             const isActive = activeNav === label
             return (
               <button
                 key={label}
                 onClick={() => handleNavClick(label, id)}
+                className="px-2 sm:px-3.5 py-1.5 text-[13px] sm:text-sm font-medium rounded-lg cursor-pointer transition-colors duration-200"
                 style={{
-                  fontSize: 14,
-                  fontWeight: 500,
                   color: isActive ? t.text : t.muted,
                   background: isActive ? t.navActiveBg : "transparent",
                   border: "none",
-                  padding: "6px 14px",
-                  borderRadius: 8,
-                  cursor: "pointer",
-                  transition: "color 0.18s, background 0.18s",
                   fontFamily: "inherit",
                 }}
               >

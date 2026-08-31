@@ -57,16 +57,11 @@ export default function App() {
       />
 
       <main
-        style={{
-          flex: 1,
-          maxWidth: 896,
-          margin: "0 auto",
-          width: "100%",
-          padding: currentId === "about" ? "64px 24px 128px" : "24px 24px",
-          display: "flex",
-          flexDirection: "column",
-          gap: 96,
-        }}
+        className={
+          currentId === "about"
+            ? "flex-1 max-w-4xl mx-auto w-full px-4 md:px-6 pt-8 md:pt-16 pb-20 md:pb-32 flex flex-col gap-16 md:gap-24"
+            : "flex-1 max-w-4xl mx-auto w-full px-4 md:px-6 py-6 md:py-6 flex flex-col gap-16 md:gap-24"
+        }
       >
         {currentId === "home" && <HomeView t={t} />}
         {currentId === "about" && (

@@ -21,11 +21,8 @@ export function Section({
       id={sectionId}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      className="grid grid-cols-1 md:grid-cols-[160px_1fr] gap-4 md:gap-10 items-start p-4 md:p-6 -mx-4 md:-mx-6 rounded-2xl"
       style={{
-        display: "grid",
-        gridTemplateColumns: "160px 1fr",
-        gap: 40,
-        alignItems: "start",
         transform: hovered
           ? "translateY(-6px) scale(1.02)"
           : "translateY(0) scale(1)",
@@ -36,9 +33,6 @@ export function Section({
             ? "rgba(255,255,255,0.04)"
             : "rgba(0,0,0,0.02)"
           : "transparent",
-        padding: "24px",
-        margin: "-24px",
-        borderRadius: "20px",
         boxShadow: hovered
           ? t.isDark
             ? "0 16px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05), 0 0 0 1px rgba(255,255,255,0.03)"
