@@ -3,7 +3,7 @@ export const TIMELINE = [
     org: "Bitwise Extended",
     year: "2026 – Now",
     role: "AI Developer",
-    note: "adaptive assessments, instant feedback, progress dashboards",
+    note: "Built an AI-enhanced CS education platform with adaptive assessments, instant feedback and a progress-tracking dashboard",
     dot: "#3B82F6",
   },
   {
