@@ -1,15 +1,25 @@
 import { hexToRgba } from "../utils/helpers"
 
-export function FloatingBrowserMockup({
-  accent,
-  visible,
-  mousePos,
-}: {
-  accent: string | null
-  visible: boolean
+interface ProjectPreview {
+  name: string
+  url: string
+  previewUrl?: string
+  desc: string
+  accent: string
+}
+
+interface FloatingBrowserMockupProps {
+  project: ProjectPreview | null
   mousePos: { x: number; y: number }
-}) {
-  if (!accent) accent = "#5B6CF9"
+}
+
+export function FloatingBrowserMockup({
+  project,
+  mousePos,
+}: FloatingBrowserMockupProps) {
+  const accent = project?.accent ?? "#5B6CF9"
+  const visible = project !== null
+
   return (
     <div
       className="hidden md:block"
@@ -17,7 +27,7 @@ export function FloatingBrowserMockup({
         position: "fixed",
         left: mousePos.x,
         top: mousePos.y,
-        width: 280,
+        width: 300,
         borderRadius: 12,
         overflow: "hidden",
         border: `1px solid ${hexToRgba(accent, 0.45)}`,
@@ -60,143 +70,103 @@ export function FloatingBrowserMockup({
         <div
           style={{
             flex: 1,
-            height: 12,
+            height: 16,
             borderRadius: 4,
             background: "#1C1C1C",
             border: "1px solid #2A2A2A",
+            color: "#9E9E9E",
+            fontSize: 9,
+            lineHeight: "14px",
+            padding: "0 6px",
+            overflow: "hidden",
+            whiteSpace: "nowrap",
+            textOverflow: "ellipsis",
           }}
-        />
+        >
+          {project?.previewUrl ?? project?.url ?? "Select a project"}
+        </div>
       </div>
-      <div
-        style={{
-          padding: 12,
-          display: "flex",
-          flexDirection: "column",
-          gap: 10,
-        }}
-      >
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <div
+      {project?.previewUrl ? (
+        <div
+          style={{
+            height: 190,
+            overflow: "hidden",
+            position: "relative",
+          }}
+        >
+          <iframe
+            key={project.previewUrl}
+            src={project.previewUrl}
+            title={`${project.name} live website preview`}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            sandbox="allow-scripts allow-same-origin allow-forms"
             style={{
-              width: 24,
-              height: 24,
-              borderRadius: 6,
-              background: hexToRgba(accent, 0.22),
-              border: `1px solid ${hexToRgba(accent, 0.32)}`,
-            }}
-          />
-          <div
-            style={{
-              flex: 1,
-              height: 8,
-              borderRadius: 4,
-              background: "#1C1C1C",
-            }}
-          />
-          <div
-            style={{
-              width: 32,
-              height: 8,
-              borderRadius: 4,
-              background: hexToRgba(accent, 0.35),
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: 1024,
+              height: 650,
+              border: 0,
+              background: "#fff",
+              transform: "scale(0.293)",
+              transformOrigin: "top left",
             }}
           />
         </div>
+      ) : project ? (
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3,1fr)",
-            gap: 6,
+            minHeight: 190,
+            padding: 18,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            gap: 12,
+            background: "#0A0A0A",
           }}
         >
-          {[accent, "#F2B733", "#1FBF8A"].map((c, i) => (
+          <div>
             <div
-              key={i}
               style={{
-                background: hexToRgba(c, 0.1),
-                border: `1px solid ${hexToRgba(c, 0.2)}`,
-                borderRadius: 6,
-                padding: "6px 8px",
+                color: accent,
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: 10,
               }}
             >
-              <div
-                style={{
-                  width: "70%",
-                  height: 6,
-                  borderRadius: 3,
-                  background: hexToRgba(c, 0.55),
-                  marginBottom: 4,
-                }}
-              />
-              <div
-                style={{
-                  width: "50%",
-                  height: 5,
-                  borderRadius: 3,
-                  background: "#252525",
-                }}
-              />
+              GitHub repository
             </div>
-          ))}
-        </div>
-        <div
-          style={{
-            background: "#0A0A0A",
-            border: "1px solid #181818",
-            borderRadius: 6,
-            padding: "8px 8px 6px",
-            display: "flex",
-            alignItems: "flex-end",
-            gap: 4,
-            height: 60,
-          }}
-        >
-          {[0.38, 0.65, 0.48, 0.9, 0.58, 0.82, 1, 0.72].map((h, i) => (
-            <div
-              key={i}
+            <div style={{ color: "#FAFAFA", fontSize: 16, fontWeight: 700 }}>
+              {project.name}
+            </div>
+            <p
               style={{
-                flex: 1,
-                height: `${h * 100}%`,
-                borderRadius: 3,
-                background: i === 6 ? accent : hexToRgba(accent, 0.22),
-                transition: "height 0.4s ease",
+                color: "#9E9E9E",
+                fontSize: 11,
+                lineHeight: 1.6,
+                margin: "8px 0 0",
               }}
-            />
-          ))}
-        </div>
-        {[1, 2].map((i) => (
-          <div
-            key={i}
-            style={{ display: "flex", gap: 6, alignItems: "center" }}
-          >
-            <div
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                background: hexToRgba(accent, 0.65),
-                flexShrink: 0,
-              }}
-            />
-            <div
-              style={{
-                flex: 1,
-                height: 6,
-                borderRadius: 3,
-                background: "#1C1C1C",
-              }}
-            />
-            <div
-              style={{
-                width: 24,
-                height: 6,
-                borderRadius: 3,
-                background: "#252525",
-              }}
-            />
+            >
+              {project.desc}
+            </p>
           </div>
-        ))}
-      </div>
+          <div
+            style={{
+              color: "#B8B8B8",
+              fontSize: 10,
+              borderTop: "1px solid #222",
+              paddingTop: 10,
+            }}
+          >
+            Live site unavailable · Open the project card for source
+          </div>
+        </div>
+      ) : (
+        <div style={{ height: 190, background: "#0A0A0A" }} />
+      )}
     </div>
   )
 }

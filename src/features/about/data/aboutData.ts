@@ -40,6 +40,7 @@ export const PROJECTS = [
   {
     name: "Bitwise Extended",
     url: "https://bitwise-ui.vercel.app/",
+    previewUrl: "https://bitwise-ui.vercel.app/",
     desc: "AI-enhanced CS education platform featuring adaptive quizzes, instant feedback, and a real-time progress dashboard; redesigned prompt workflows to improve response accuracy and cut API token use by 30%.",
     tags: [
       { label: "TypeScript", color: "#3B82F6" }, // Blue
@@ -52,6 +53,8 @@ export const PROJECTS = [
   },
   {
     name: "whATSnext",
+    url: "https://jace54321.github.io/wh-ats-next/",
+    previewUrl: "https://jace54321.github.io/wh-ats-next/",
     desc: "Zero-backend ATS resume builder with structured JSON schema import/export and ATS-friendly formatting. Added schema validation and safe input and URL handling so malformed AI outputs or untrusted links fail gracefully.",
     tags: [
       { label: "HTML", color: "#F97316" },
@@ -74,6 +77,7 @@ export const PROJECTS = [
   },
   {
     name: "InternTrack",
+    url: "https://github.com/aceuda/CSIT327-G2-InternTrack",
     desc: "Internship tracking system with requirements for internship hours, document submissions, adviser approvals, and company evaluations. Authored user stories and acceptance criteria, reviewed flowcharts, ERDs, and sprint demos with a co-BA, and aligned scope with the Product Owner, Scrum Master, and developers. Pushed back on over-complex requests to keep sprint deliverables realistic after a developer became unavailable.",
     tags: [
       { label: "Agile / Scrum", color: "#3B82F6" },

@@ -19,6 +19,7 @@ export default function App() {
   const t = isDark ? DARK : LIGHT
 
   const [hoveredProject, setHoveredProject] = useState<string | null>(null)
+  const previewProject = PROJECTS.find((p) => p.name === hoveredProject) ?? null
 
   const path = usePathRouter()
   const currentId = path === "/" || path === "" ? "home" : path.replace("/", "")
@@ -74,18 +75,8 @@ export default function App() {
         {currentId === "contact" && <ContactView t={t} />}
       </main>
 
-      {/* Floating Browser Mockup for Projects */}
-      <FloatingBrowserMockup
-        accent={
-          hoveredProject
-            ? PROJECTS.find((p) => p.name === hoveredProject)?.accent || null
-            : null
-        }
-        visible={
-          !!hoveredProject && PROJECTS.some((p) => p.name === hoveredProject)
-        }
-        mousePos={mousePos}
-      />
+      {/* Floating project preview */}
+      <FloatingBrowserMockup project={previewProject} mousePos={mousePos} />
     </div>
   )
 }
